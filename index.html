@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Downloader</title>
+    <style>
+        :root {
+            --tg-theme-bg-color: #1e1e1e;
+            --tg-theme-text-color: #fff;
+            --tg-theme-button-color: #4a90e2;
+            --tg-theme-button-text-color: #fff;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--tg-theme-bg-color, #1e1e1e);
+            color: var(--tg-theme-text-color, #fff);
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input {
+            background: #2c2c2c;
+            color: white;
+        }
+        select {
+            background: #2c2c2c;
+            color: white;
+        }
+        button {
+            background: var(--tg-theme-button-color, #4a90e2);
+            color: var(--tg-theme-button-text-color, white);
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:active {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🎵 Скачать музыку</h2>
+        <input type="text" id="query" placeholder="Название трека" />
+        <select id="quality">
+            <option value="2">Лучшее (FLAC)</option>
+            <option value="1">Оптимальное (AAC 192)</option>
+            <option value="0">Низкое (AAC 64)</option>
+        </select>
+        <button id="searchBtn">Найти и скачать</button>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready(); // Сообщаем Telegram, что приложение готово
+        tg.expand();
+
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('query').value.trim();
+            if (!query) {
+                tg.showAlert('Введите название трека');
+                return;
+            }
+            const quality = parseInt(document.getElementById('quality').value);
+            const data = JSON.stringify({ query, quality });
+            tg.sendData(data);
+            tg.close();
+        });
+    </script>
+</body>
+</html>
